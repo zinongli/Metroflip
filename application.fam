@@ -212,3 +212,12 @@ App(
     sources=["scenes/plugins/santo_domingo.c"],
     fal_embedded=True,
 )
+
+App(
+    appid="easycard_plugin",
+    apptype=FlipperAppType.PLUGIN,
+    entry_point="easycard_plugin_ep",
+    requires=["metroflip"],
+    sources=["scenes/plugins/easycard.c"],
+    fal_embedded=True,
+)

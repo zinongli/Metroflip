@@ -13,6 +13,7 @@
 #include <lib/nfc/protocols/iso14443_4a/iso14443_4a.h>
 #include <lib/nfc/protocols/iso14443_4a/iso14443_4a_poller.h>
 #include "../api/metroflip/metroflip_api.h"
+#include "../api/easycard/easycard_apdu.h"
 
 /* Icon declarations (compiled from images/, not in API table) */
 extern const Icon I_DolphinScan1_97x61;
@@ -120,6 +121,24 @@ static NfcCommand
     return command;
 }
 
+/* EasyCard has no reliable signature in its ATS, so ask for its application */
+static bool metroflip_scene_detect_easycard(Iso14443_4aPoller* poller) {
+    BitBuffer* tx_buffer = bit_buffer_alloc(sizeof(easycard_select_apdu));
+    BitBuffer* rx_buffer = bit_buffer_alloc(Metroflip_POLLER_MAX_BUFFER_SIZE);
+    bit_buffer_copy_bytes(tx_buffer, easycard_select_apdu, sizeof(easycard_select_apdu));
+
+    bool detected = false;
+    if(iso14443_4a_poller_send_block(poller, tx_buffer, rx_buffer) == Iso14443_4aErrorNone) {
+        const size_t len = bit_buffer_get_size_bytes(rx_buffer);
+        detected = len >= 2 && bit_buffer_get_byte(rx_buffer, len - 2) == 0x90 &&
+                   bit_buffer_get_byte(rx_buffer, len - 1) == 0x00;
+    }
+
+    bit_buffer_free(tx_buffer);
+    bit_buffer_free(rx_buffer);
+    return detected;
+}
+
 static NfcCommand
     metroflip_scene_detect_iso14443_4a_poller_callback(NfcGenericEvent event, void* context) {
     furi_assert(event.protocol == NfcProtocolIso14443_4a);
@@ -153,6 +172,8 @@ static NfcCommand
             app->hist_bytes_count >= 2 && app->hist_bytes[0] == 0x04 &&
             app->hist_bytes[1] == 0x09) {
             app->card_type = "tmoney";
+        } else if(metroflip_scene_detect_easycard(event.instance)) {
+            app->card_type = "easycard";
         } else {
             app->card_type = "atr";
         }

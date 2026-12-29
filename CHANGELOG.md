@@ -1,5 +1,12 @@
 ## v2.1-beta
 
+## EasyCard Parser (Taiwan)
+
+- Added EasyCard parser for the SuperCard, detected by selecting its application
+  - Balance, card number, issue and expiry dates, last top-up
+  - Metro ride counter and up to 12 history records with station names
+- Read only and without keys. Older MIFARE Classic EasyCards are not supported
+
 ## Santo Domingo Parser (Dominican Republic)
 
 - Added Santo Domingo parser for MetroSD / SDGO MIFARE Classic 1K cards

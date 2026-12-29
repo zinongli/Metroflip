@@ -74,6 +74,7 @@ This is a list of metro cards and transit systems that need support or have part
 | **MetroSD / SDGO** | 🇩🇴 Santo Domingo, Dominican Republic         | MIFARE Classic    |
 | **Charliecard**    | 🇺🇸 Boston, MA, USA                           | MIFARE Classic    |
 | **Clipper**        | 🇺🇸 San Francisco, CA, USA                    | MIFARE DESFire    |
+| **EasyCard**       | 🇹🇼 Taiwan (SuperCard only)                    | ISO 14443-4A      |
 | **Go Card**        | 🇦🇺 Gold Coast, QLD, Australia                | MIFARE Classic    |
 | **Intertic**       | 🇫🇷 France, About 21 Cities / Companies       | ST25TB            |
 | **ITSO**           | 🇬🇧 United Kingdom                            | MIFARE DESFire    |
@@ -103,6 +104,7 @@ This is a list of metro cards and transit systems that need support or have part
 - **Bip! Parser:** [@rbasoalto](https://github.com/rbasoalto), [@gornekich](https://github.com/gornekich)
 - **Charliecard Parser:** [@zacharyweiss](https://github.com/zacharyweiss)
 - **Clipper Parser:** [@ke6jjj](https://github.com/ke6jjj)
+- **EasyCard Parser:** [@zinongli](https://github.com/zinongli)
 - **Go Card Parser:** [@luu176](https://github.com/luu176)
 - **Intertic Parser (21 Cities):** [@luu176](https://github.com/luu176), [@gentilkiwi](https://github.com/gentilkiwi)
 - **ITSO Parser:** [@gsp8181](https://github.com/gsp8181), [@hedger](https://github.com/hedger), [@gornekich](https://github.com/gornekich)

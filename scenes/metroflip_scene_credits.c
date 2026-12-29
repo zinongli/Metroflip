@@ -24,6 +24,7 @@ void metroflip_scene_credits_on_enter(void* context) {
     furi_string_cat_printf(str, "Bip! Parser:\nrbasoalto, gornekich\n\n");
     furi_string_cat_printf(str, "CharlieCard Parser:\nzacharyweiss\n\n");
     furi_string_cat_printf(str, "Clipper Parser:\nke6jjj\n\n");
+    furi_string_cat_printf(str, "EasyCard Parser:\nzinongli\n\n");
     furi_string_cat_printf(str, "ITSO Parser:\ngsp8181, hedger, gornekich\n\n");
     furi_string_cat_printf(str, "Go Card Parser:\nluu176\n\n");
     furi_string_cat_printf(str, "Intertic Parser:\nluu176, gentilkiwi\n\n");
